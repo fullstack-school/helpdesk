@@ -14,7 +14,9 @@
     "xano:deploy:ephemeral": "npm run build && xanosdk deploy ./xano/index.ts --ephemeral --static ./frontend/dist",
     "xano:deploy:frontend": "npm run build && xanosdk publish ./frontend/dist",
     "xano:check": "xanosdk routes ./xano/index.ts --emit xano/routes.gen.ts --strict && tsc --noEmit && tsc -p xano/lambdas && xanosdk export ./xano/index.ts --check --strict",
-    "xano:test": "xanosdk test run-all"
+    "xano:test": "xanosdk test run-all",
+    "test:api": "node --test --test-concurrency=1 test/*.test.ts",
+    "test": "npm run xano:deploy && npm run xano:test && npm run test:api"
   },
   "dependencies": {
     "@xano-sdk/auth": "^1.0.2",
@@ -39,6 +41,11 @@
     "vite": "^8.0.16"
   },
   "engines": {
-    "node": ">=20.19"
+    "node": ">=24"
+  },
+  "xanosdk": {
+    "@xano/sdk": {
+      "engine": "v0.2.21"
+    }
   }
 }

@@ -23,11 +23,13 @@
       "@/*": [
         "./frontend/src/*"
       ]
-    }
+    },
+    "allowImportingTsExtensions": true
   },
   "include": [
     "xano",
-    "frontend/src"
+    "frontend/src",
+    "test"
   ],
   "exclude": [
     "node_modules",

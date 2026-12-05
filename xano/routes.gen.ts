@@ -85,6 +85,41 @@ export const ROUTES = {
   "POST auth/login": { verb: "POST", path: "/api:authn/auth/login" },
   "GET auth/me": { verb: "GET", path: "/api:authn/auth/me" },
   "POST auth/signup": { verb: "POST", path: "/api:authn/auth/signup" },
+  "POST invitations/accept": { verb: "POST", path: "/api:orgs/invitations/accept" },
+  "GET orgs": { verb: "GET", path: "/api:orgs/orgs" },
+  "POST orgs": { verb: "POST", path: "/api:orgs/orgs" },
+  "GET orgs/{org_id}": { verb: "GET", path: "/api:orgs/orgs/{org_id}" },
+  "PATCH orgs/{org_id}": { verb: "PATCH", path: "/api:orgs/orgs/{org_id}" },
+  "GET orgs/{org_id}/invitations": { verb: "GET", path: "/api:orgs/orgs/{org_id}/invitations" },
+  "POST orgs/{org_id}/invitations": { verb: "POST", path: "/api:orgs/orgs/{org_id}/invitations" },
+  "GET orgs/{org_id}/members": { verb: "GET", path: "/api:orgs/orgs/{org_id}/members" },
+  "DELETE orgs/{org_id}/members/{member_id}": { verb: "DELETE", path: "/api:orgs/orgs/{org_id}/members/{member_id}" },
+  "PATCH orgs/{org_id}/members/{member_id}": { verb: "PATCH", path: "/api:orgs/orgs/{org_id}/members/{member_id}" },
+  "POST demo/start": { verb: "POST", path: "/api:public/demo/start" },
+  "POST support/{slug}/tickets": { verb: "POST", path: "/api:public/support/{slug}/tickets" },
+  "GET inbox/{key}": { verb: "GET", path: "/api:settings/inbox/{key}" },
+  "POST inbox/{key}": { verb: "POST", path: "/api:settings/inbox/{key}" },
+  "GET orgs/{org_id}/audit": { verb: "GET", path: "/api:settings/orgs/{org_id}/audit" },
+  "POST orgs/{org_id}/deliveries/{delivery_id}/retry": { verb: "POST", path: "/api:settings/orgs/{org_id}/deliveries/{delivery_id}/retry" },
+  "GET orgs/{org_id}/sla": { verb: "GET", path: "/api:settings/orgs/{org_id}/sla" },
+  "PUT orgs/{org_id}/sla/{priority}": { verb: "PUT", path: "/api:settings/orgs/{org_id}/sla/{priority}" },
+  "GET orgs/{org_id}/webhooks": { verb: "GET", path: "/api:settings/orgs/{org_id}/webhooks" },
+  "POST orgs/{org_id}/webhooks": { verb: "POST", path: "/api:settings/orgs/{org_id}/webhooks" },
+  "DELETE orgs/{org_id}/webhooks/{webhook_id}": { verb: "DELETE", path: "/api:settings/orgs/{org_id}/webhooks/{webhook_id}" },
+  "GET orgs/{org_id}/webhooks/{webhook_id}/deliveries": { verb: "GET", path: "/api:settings/orgs/{org_id}/webhooks/{webhook_id}/deliveries" },
+  "POST orgs/{org_id}/webhooks/{webhook_id}/ping": { verb: "POST", path: "/api:settings/orgs/{org_id}/webhooks/{webhook_id}/ping" },
+  "GET orgs/{org_id}/customers": { verb: "GET", path: "/api:tickets/orgs/{org_id}/customers" },
+  "POST orgs/{org_id}/customers": { verb: "POST", path: "/api:tickets/orgs/{org_id}/customers" },
+  "GET orgs/{org_id}/customers/{customer_id}": { verb: "GET", path: "/api:tickets/orgs/{org_id}/customers/{customer_id}" },
+  "GET orgs/{org_id}/macros": { verb: "GET", path: "/api:tickets/orgs/{org_id}/macros" },
+  "POST orgs/{org_id}/macros": { verb: "POST", path: "/api:tickets/orgs/{org_id}/macros" },
+  "DELETE orgs/{org_id}/macros/{macro_id}": { verb: "DELETE", path: "/api:tickets/orgs/{org_id}/macros/{macro_id}" },
+  "GET orgs/{org_id}/stats": { verb: "GET", path: "/api:tickets/orgs/{org_id}/stats" },
+  "GET orgs/{org_id}/tickets": { verb: "GET", path: "/api:tickets/orgs/{org_id}/tickets" },
+  "POST orgs/{org_id}/tickets": { verb: "POST", path: "/api:tickets/orgs/{org_id}/tickets" },
+  "GET orgs/{org_id}/tickets/{ticket_id}": { verb: "GET", path: "/api:tickets/orgs/{org_id}/tickets/{ticket_id}" },
+  "PATCH orgs/{org_id}/tickets/{ticket_id}": { verb: "PATCH", path: "/api:tickets/orgs/{org_id}/tickets/{ticket_id}" },
+  "POST orgs/{org_id}/tickets/{ticket_id}/messages": { verb: "POST", path: "/api:tickets/orgs/{org_id}/tickets/{ticket_id}/messages" },
 } as const;
 
 /**
@@ -101,6 +136,41 @@ export function routePath<N extends RouteName>(name: ManyRoutes<N>, params?: Rec
 export function routePath(name: "POST auth/login"): string;
 export function routePath(name: "GET auth/me"): string;
 export function routePath(name: "POST auth/signup"): string;
+export function routePath(name: "POST invitations/accept"): string;
+export function routePath(name: "GET orgs"): string;
+export function routePath(name: "POST orgs"): string;
+export function routePath(name: "GET orgs/{org_id}", params: { "org_id": string | number }): string;
+export function routePath(name: "PATCH orgs/{org_id}", params: { "org_id": string | number }): string;
+export function routePath(name: "GET orgs/{org_id}/invitations", params: { "org_id": string | number }): string;
+export function routePath(name: "POST orgs/{org_id}/invitations", params: { "org_id": string | number }): string;
+export function routePath(name: "GET orgs/{org_id}/members", params: { "org_id": string | number }): string;
+export function routePath(name: "DELETE orgs/{org_id}/members/{member_id}", params: { "org_id": string | number; "member_id": string | number }): string;
+export function routePath(name: "PATCH orgs/{org_id}/members/{member_id}", params: { "org_id": string | number; "member_id": string | number }): string;
+export function routePath(name: "POST demo/start"): string;
+export function routePath(name: "POST support/{slug}/tickets", params: { "slug": string | number }): string;
+export function routePath(name: "GET inbox/{key}", params: { "key": string | number }): string;
+export function routePath(name: "POST inbox/{key}", params: { "key": string | number }): string;
+export function routePath(name: "GET orgs/{org_id}/audit", params: { "org_id": string | number }): string;
+export function routePath(name: "POST orgs/{org_id}/deliveries/{delivery_id}/retry", params: { "org_id": string | number; "delivery_id": string | number }): string;
+export function routePath(name: "GET orgs/{org_id}/sla", params: { "org_id": string | number }): string;
+export function routePath(name: "PUT orgs/{org_id}/sla/{priority}", params: { "org_id": string | number; "priority": string | number }): string;
+export function routePath(name: "GET orgs/{org_id}/webhooks", params: { "org_id": string | number }): string;
+export function routePath(name: "POST orgs/{org_id}/webhooks", params: { "org_id": string | number }): string;
+export function routePath(name: "DELETE orgs/{org_id}/webhooks/{webhook_id}", params: { "org_id": string | number; "webhook_id": string | number }): string;
+export function routePath(name: "GET orgs/{org_id}/webhooks/{webhook_id}/deliveries", params: { "org_id": string | number; "webhook_id": string | number }): string;
+export function routePath(name: "POST orgs/{org_id}/webhooks/{webhook_id}/ping", params: { "org_id": string | number; "webhook_id": string | number }): string;
+export function routePath(name: "GET orgs/{org_id}/customers", params: { "org_id": string | number }): string;
+export function routePath(name: "POST orgs/{org_id}/customers", params: { "org_id": string | number }): string;
+export function routePath(name: "GET orgs/{org_id}/customers/{customer_id}", params: { "org_id": string | number; "customer_id": string | number }): string;
+export function routePath(name: "GET orgs/{org_id}/macros", params: { "org_id": string | number }): string;
+export function routePath(name: "POST orgs/{org_id}/macros", params: { "org_id": string | number }): string;
+export function routePath(name: "DELETE orgs/{org_id}/macros/{macro_id}", params: { "org_id": string | number; "macro_id": string | number }): string;
+export function routePath(name: "GET orgs/{org_id}/stats", params: { "org_id": string | number }): string;
+export function routePath(name: "GET orgs/{org_id}/tickets", params: { "org_id": string | number }): string;
+export function routePath(name: "POST orgs/{org_id}/tickets", params: { "org_id": string | number }): string;
+export function routePath(name: "GET orgs/{org_id}/tickets/{ticket_id}", params: { "org_id": string | number; "ticket_id": string | number }): string;
+export function routePath(name: "PATCH orgs/{org_id}/tickets/{ticket_id}", params: { "org_id": string | number; "ticket_id": string | number }): string;
+export function routePath(name: "POST orgs/{org_id}/tickets/{ticket_id}/messages", params: { "org_id": string | number; "ticket_id": string | number }): string;
 
 export function routePath(name: RouteName, params?: Record<string, string | number>): string {
   // Read through a widened view: a workspace with no endpoints at all makes
@@ -222,6 +292,156 @@ export type RouteInputs = {
     name?: string;
     email?: string;
     password?: string;
+  };
+  "POST invitations/accept": {
+    token: string;
+  };
+  "GET orgs": {};
+  "POST orgs": {
+    name: string;
+    slug: string;
+  };
+  "GET orgs/{org_id}": {
+    org_id: number;
+  };
+  "PATCH orgs/{org_id}": {
+    org_id: number;
+    name: string;
+  };
+  "GET orgs/{org_id}/invitations": {
+    org_id: number;
+  };
+  "POST orgs/{org_id}/invitations": {
+    org_id: number;
+    email: string;
+    role: "viewer" | "agent" | "admin";
+  };
+  "GET orgs/{org_id}/members": {
+    org_id: number;
+  };
+  "DELETE orgs/{org_id}/members/{member_id}": {
+    org_id: number;
+    member_id: number;
+  };
+  "PATCH orgs/{org_id}/members/{member_id}": {
+    org_id: number;
+    member_id: number;
+    role: "viewer" | "agent" | "admin" | "owner";
+  };
+  "POST demo/start": {};
+  "POST support/{slug}/tickets": {
+    slug: string;
+    name: string;
+    email: string;
+    subject: string;
+    body: string;
+  };
+  "GET inbox/{key}": {
+    key: string;
+  };
+  "POST inbox/{key}": {
+    key: string;
+  };
+  "GET orgs/{org_id}/audit": {
+    org_id: number;
+    page?: number;
+  };
+  "POST orgs/{org_id}/deliveries/{delivery_id}/retry": {
+    org_id: number;
+    delivery_id: number;
+  };
+  "GET orgs/{org_id}/sla": {
+    org_id: number;
+  };
+  "PUT orgs/{org_id}/sla/{priority}": {
+    org_id: number;
+    priority: "low" | "normal" | "high" | "urgent";
+    first_response_minutes: number;
+    resolve_minutes: number;
+  };
+  "GET orgs/{org_id}/webhooks": {
+    org_id: number;
+  };
+  "POST orgs/{org_id}/webhooks": {
+    org_id: number;
+    url: string;
+    events?: ("ticket.created" | "ticket.updated" | "ticket.replied" | "ticket.sla_breached")[];
+  };
+  "DELETE orgs/{org_id}/webhooks/{webhook_id}": {
+    org_id: number;
+    webhook_id: number;
+  };
+  "GET orgs/{org_id}/webhooks/{webhook_id}/deliveries": {
+    org_id: number;
+    webhook_id: number;
+  };
+  "POST orgs/{org_id}/webhooks/{webhook_id}/ping": {
+    org_id: number;
+    webhook_id: number;
+  };
+  "GET orgs/{org_id}/customers": {
+    org_id: number;
+    q?: string;
+  };
+  "POST orgs/{org_id}/customers": {
+    org_id: number;
+    name: string;
+    email: string;
+    company?: string;
+  };
+  "GET orgs/{org_id}/customers/{customer_id}": {
+    org_id: number;
+    customer_id: number;
+  };
+  "GET orgs/{org_id}/macros": {
+    org_id: number;
+  };
+  "POST orgs/{org_id}/macros": {
+    org_id: number;
+    name: string;
+    body: string;
+  };
+  "DELETE orgs/{org_id}/macros/{macro_id}": {
+    org_id: number;
+    macro_id: number;
+  };
+  "GET orgs/{org_id}/stats": {
+    org_id: number;
+  };
+  "GET orgs/{org_id}/tickets": {
+    org_id: number;
+    status?: "open" | "pending" | "resolved" | "closed" | null;
+    view?: "all" | "mine" | "unassigned" | "breached" | null;
+    q?: string;
+    page?: number;
+  };
+  "POST orgs/{org_id}/tickets": {
+    org_id: number;
+    subject: string;
+    body: string;
+    customer_email: string;
+    customer_name?: string;
+    priority?: "low" | "normal" | "high" | "urgent" | null;
+    tags?: string[];
+  };
+  "GET orgs/{org_id}/tickets/{ticket_id}": {
+    org_id: number;
+    ticket_id: number;
+  };
+  "PATCH orgs/{org_id}/tickets/{ticket_id}": {
+    org_id: number;
+    ticket_id: number;
+    status?: "open" | "pending" | "resolved" | "closed" | null;
+    priority?: "low" | "normal" | "high" | "urgent" | null;
+    assignee?: number | null;
+    subject?: string | null;
+    tags?: string[] | null;
+  };
+  "POST orgs/{org_id}/tickets/{ticket_id}/messages": {
+    org_id: number;
+    ticket_id: number;
+    body: string;
+    internal?: boolean;
   };
 };
 

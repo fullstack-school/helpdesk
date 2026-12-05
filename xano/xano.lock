@@ -6,17 +6,88 @@
       "canonical": "authn",
       "canonical_source": "code"
     },
+    "app:orgs": {
+      "guid": "f5c6cc1c96df9b26aa78e64a1c01e3f1",
+      "canonical": "orgs",
+      "canonical_source": "code"
+    },
+    "app:public": {
+      "guid": "e1699ba35d88c267882922d5813b33b4",
+      "canonical": "public",
+      "canonical_source": "code"
+    },
+    "app:settings": {
+      "guid": "e97e40371b825156d5e39cf2b82eb877",
+      "canonical": "settings",
+      "canonical_source": "code"
+    },
+    "app:tickets": {
+      "guid": "7a01992e1ad37da41eb8d956a2a1fafa",
+      "canonical": "tickets",
+      "canonical_source": "code"
+    },
     "dbo:account": {
       "guid": "f2f78af06c7c59b550823db5edae97bc"
+    },
+    "dbo:audit_event": {
+      "guid": "9008f2c423b2cd2fb90dd139b29ce433"
+    },
+    "dbo:customer": {
+      "guid": "32a45cabfb1a31ea5dd17f9479fd326c"
     },
     "dbo:event_log": {
       "guid": "e9148697952846994def7eb0a467d6cd"
     },
+    "dbo:invitation": {
+      "guid": "f0f2d89e5417a3bf284116b478537178"
+    },
+    "dbo:macro": {
+      "guid": "9bc2ed3c1175b9dba36de1495607b672"
+    },
+    "dbo:membership": {
+      "guid": "562ad426d19d13b944ba846aa50f7c33"
+    },
+    "dbo:organization": {
+      "guid": "4dd31f8356872200542f6554013681f4"
+    },
+    "dbo:sla_policy": {
+      "guid": "d0a719ef2c09b2c5a6cde398f13630cd"
+    },
+    "dbo:ticket": {
+      "guid": "47ed367c5d68049378e5a8a0433f85db"
+    },
+    "dbo:ticket_message": {
+      "guid": "990d43962c77068480506337d6c8675c"
+    },
     "dbo:user": {
       "guid": "efb558104909137dac95907814c26051"
     },
+    "dbo:webhook": {
+      "guid": "f075ed66fd98c5a342185de0a5eadbba"
+    },
+    "dbo:webhook_delivery": {
+      "guid": "8c56a823b976091f24cc5f7f31dcb4d4"
+    },
+    "dbo:webhook_inbox": {
+      "guid": "c8b9a84b3993da3f6defca06cdb7a135"
+    },
     "function:Getting Started Template/create_event_log": {
       "guid": "19bb274c20b194d7fa03ca4bafb3ac4c"
+    },
+    "function:audit/record": {
+      "guid": "ce781a7d6dea8db81d3542491255fdf3"
+    },
+    "function:events/emit": {
+      "guid": "57a17eb781d0dd48cd8a0398e4e5f561"
+    },
+    "function:org/require_member": {
+      "guid": "545c7de2ed603789cb77c78aa8972cc7"
+    },
+    "function:tickets/open": {
+      "guid": "f50c4aaf8c2e2a82f112e48f46bb2e74"
+    },
+    "function:webhooks/deliver": {
+      "guid": "1a5b711709b2e6d60d79d71ef0e2805f"
     },
     "query:Authentication|GET|auth/me": {
       "guid": "8e64176a70b122ffed0ce68ceed6b9ce"
@@ -26,6 +97,126 @@
     },
     "query:Authentication|POST|auth/signup": {
       "guid": "ad508f9d25b77a54e415db5c45d0d8d0"
+    },
+    "query:orgs|DELETE|orgs/{org_id}/members/{member_id}": {
+      "guid": "189d9cdc8a4f9e9378823f67f8f13154"
+    },
+    "query:orgs|GET|orgs": {
+      "guid": "9468563b26088c20a73a2be6dee1ba6f"
+    },
+    "query:orgs|GET|orgs/{org_id}": {
+      "guid": "5f81ca8919d97f31023cb0debf3d21e0"
+    },
+    "query:orgs|GET|orgs/{org_id}/invitations": {
+      "guid": "82cb0bb679d3f1b3d266e6bc86f6c5ab"
+    },
+    "query:orgs|GET|orgs/{org_id}/members": {
+      "guid": "0b194cfa7803ff30513ff110415e9016"
+    },
+    "query:orgs|PATCH|orgs/{org_id}": {
+      "guid": "0b3559292f94934278705e4bdd868295"
+    },
+    "query:orgs|PATCH|orgs/{org_id}/members/{member_id}": {
+      "guid": "3db79be72bb3af4ee389fbc51d6544e2"
+    },
+    "query:orgs|POST|invitations/accept": {
+      "guid": "57ce5ab42217810a4ae3607a8b819f6e"
+    },
+    "query:orgs|POST|orgs": {
+      "guid": "068b094bc2a237dd9f872bca84d25909"
+    },
+    "query:orgs|POST|orgs/{org_id}/invitations": {
+      "guid": "6c371bbbf55990e0b118789a0be9415d"
+    },
+    "query:public|POST|demo/start": {
+      "guid": "6e905ee6474ab7a12e208923cf5cdaf6"
+    },
+    "query:public|POST|support/{slug}/tickets": {
+      "guid": "6614f2f05da2eebbca465d017112aa9d"
+    },
+    "query:settings|DELETE|orgs/{org_id}/webhooks/{webhook_id}": {
+      "guid": "0c66e113445f3f067279497acd5081c2"
+    },
+    "query:settings|GET|inbox/{key}": {
+      "guid": "989972beb4196f1d41127e044a7b6b44"
+    },
+    "query:settings|GET|orgs/{org_id}/audit": {
+      "guid": "5d8c4f9bd4fbe803f1f5efb65b8f4602"
+    },
+    "query:settings|GET|orgs/{org_id}/sla": {
+      "guid": "116a5071b3ac3b02513a3e7f0e6503bc"
+    },
+    "query:settings|GET|orgs/{org_id}/webhooks": {
+      "guid": "4ec786448e006e7423d7eebaea7a35f7"
+    },
+    "query:settings|GET|orgs/{org_id}/webhooks/{webhook_id}/deliveries": {
+      "guid": "e75d48028615cf06ec432467e3fa9e58"
+    },
+    "query:settings|POST|inbox/{key}": {
+      "guid": "82d4713f98483712ecaa025244bcf8cd"
+    },
+    "query:settings|POST|orgs/{org_id}/deliveries/{delivery_id}/retry": {
+      "guid": "3d614c8f27630b8c31b1ac37173346dd"
+    },
+    "query:settings|POST|orgs/{org_id}/webhooks": {
+      "guid": "5d69151c2c17a8b3e987fe20fc403f9d"
+    },
+    "query:settings|POST|orgs/{org_id}/webhooks/{webhook_id}/ping": {
+      "guid": "4635f8e23db933ffd13400ec2dc38b1c"
+    },
+    "query:settings|PUT|orgs/{org_id}/sla/{priority}": {
+      "guid": "69725730e42247d7007f1e522cd98b2a"
+    },
+    "query:tickets|DELETE|orgs/{org_id}/macros/{macro_id}": {
+      "guid": "a83c9cd08ca80aa58c89b8ad2f4b7722"
+    },
+    "query:tickets|GET|orgs/{org_id}/customers": {
+      "guid": "66ea6e70604c740283f300786f3bd5ad"
+    },
+    "query:tickets|GET|orgs/{org_id}/customers/{customer_id}": {
+      "guid": "7807450f7de141e0f9d572f30fd23093"
+    },
+    "query:tickets|GET|orgs/{org_id}/macros": {
+      "guid": "a076930971a76a808541736e7dba2a15"
+    },
+    "query:tickets|GET|orgs/{org_id}/stats": {
+      "guid": "fcf232efd456035ba55eb9cd0d00d57a"
+    },
+    "query:tickets|GET|orgs/{org_id}/tickets": {
+      "guid": "e5f5e11e3af53e9308f66a31f06e48f7"
+    },
+    "query:tickets|GET|orgs/{org_id}/tickets/{ticket_id}": {
+      "guid": "4b2d7d9b8ec4616774db3e2515dc6615"
+    },
+    "query:tickets|PATCH|orgs/{org_id}/tickets/{ticket_id}": {
+      "guid": "669dfc601c17d4f1167ac4ee798c351d"
+    },
+    "query:tickets|POST|orgs/{org_id}/customers": {
+      "guid": "fbc66ca06ebcc89f5abc2259f071a72a"
+    },
+    "query:tickets|POST|orgs/{org_id}/macros": {
+      "guid": "dd7dddc4b04751e0b66cfea8c79b8ee5"
+    },
+    "query:tickets|POST|orgs/{org_id}/tickets": {
+      "guid": "9320ec4d60dac0ef242a84c569eb0fd9"
+    },
+    "query:tickets|POST|orgs/{org_id}/tickets/{ticket_id}/messages": {
+      "guid": "819131b072d88f8d63ab17ab2f59b328"
+    },
+    "task:sla_monitor": {
+      "guid": "c508709341345e0071093032f4ebc555"
+    },
+    "task:webhook_dispatcher": {
+      "guid": "03c35ca70fbdd8bcc49cdda081565065"
+    },
+    "workflow_test:a failing webhook is retried with backoff, then marked dead": {
+      "guid": "10cf99e73b165065391f0be06f59bf9f"
+    },
+    "workflow_test:sla_monitor flags a ticket past its deadline, and only that one": {
+      "guid": "532fb9f82d2522510aa9729553372a06"
+    },
+    "workflow_test:tickets are numbered per organization, and a returning customer is reused": {
+      "guid": "12b7315f315b655227202ef87b1e1857"
     }
   }
 }
