@@ -28,6 +28,7 @@ export const ticketsGroup = apiGroup({ name: "tickets", canonical: "tickets" });
 const org = { org_id: input.int({ required: true }) };
 const orgAndTicket = { ...org, ticket_id: input.int({ required: true }) };
 
+// #region loadTicket
 // A ticket by id, only if it belongs to the organization in the path; anything else is a 404.
 function loadTicket() {
   return statements(
@@ -36,6 +37,7 @@ function loadTicket() {
     guard.require(expr(ref("ticket.organization"), "=", inp("org_id")), { errorType: "notfound", message: "Not found." }),
   );
 }
+// #endregion
 
 const audit = (action: string, ticketRef = ref("ticket.id"), detail: Record<string, unknown> = {}) =>
   s.function.run({
