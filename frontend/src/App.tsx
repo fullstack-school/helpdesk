@@ -1,42 +1,41 @@
-import { ArrowRight } from "lucide-react";
+// The routes. A HashRouter, so every page works from any static host (the Xano Engine's included) with no
+// rewrite rule for deep links.
+import { createHashRouter, Navigate, RouterProvider } from "react-router";
+import { Welcome } from "./pages/Welcome";
+import { Orgs } from "./pages/Orgs";
+import { Shell } from "./pages/Shell";
+import { TicketList, NewTicket } from "./pages/Tickets";
+import { TicketView } from "./pages/TicketView";
+import { Customers, CustomerView } from "./pages/Customers";
+import { Team } from "./pages/Team";
+import { Audit, Macros, ServiceLevels, Webhooks } from "./pages/Settings";
+import { Invite, Support } from "./pages/Public";
 
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+const router = createHashRouter([
+  { path: "/", element: <Welcome /> },
+  { path: "/orgs", element: <Orgs /> },
+  { path: "/support/:slug", element: <Support /> },
+  { path: "/invite/:token", element: <Invite /> },
+  {
+    path: "/orgs/:orgId",
+    element: <Shell />,
+    children: [
+      { index: true, element: <Navigate to="tickets" replace /> },
+      { path: "tickets", element: <TicketList /> },
+      { path: "tickets/new", element: <NewTicket /> },
+      { path: "tickets/:ticketId", element: <TicketView /> },
+      { path: "customers", element: <Customers /> },
+      { path: "customers/:customerId", element: <CustomerView /> },
+      { path: "team", element: <Team /> },
+      { path: "service-levels", element: <ServiceLevels /> },
+      { path: "webhooks", element: <Webhooks /> },
+      { path: "macros", element: <Macros /> },
+      { path: "audit", element: <Audit /> },
+    ],
+  },
+  { path: "*", element: <Navigate to="/" replace /> },
+]);
 
 export default function App() {
-  return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center p-8">
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-3xl tracking-tight">helpdesk</CardTitle>
-          <CardDescription className="text-base">
-            Your Xano SDK project is ready. The backend lives in <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-sm">xano/</code> and this frontend in <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-sm">frontend/</code>.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ol className="text-muted-foreground list-inside list-decimal space-y-2">
-            <li>Author your first table + endpoint in <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-sm">xano/index.ts</code> (see <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-sm">xano/EXAMPLE.md</code>).</li>
-            <li>Wire it into the UI from <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-sm">frontend/src/lib/api.ts</code>.</li>
-            <li>Run it on the Xano Engine: <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-sm">npm run xano:deploy</code>.</li>
-          </ol>
-        </CardContent>
-        <CardFooter>
-          {/* asChild renders the Button's styles onto the anchor. Components come
-              from shadcn/ui — add more with `npx shadcn@latest add <name>`. */}
-          <Button asChild>
-            <a href="https://ui.shadcn.com/docs/components" target="_blank" rel="noreferrer">
-              Browse UI components <ArrowRight />
-            </a>
-          </Button>
-        </CardFooter>
-      </Card>
-    </main>
-  );
+  return <RouterProvider router={router} />;
 }
