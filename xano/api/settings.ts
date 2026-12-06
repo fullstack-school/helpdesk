@@ -147,6 +147,10 @@ export const listDeliveries = query({
   input: { ...org, webhook_id: input.int({ required: true }) },
   stack: [
     ...member(inp("org_id"), ADMINS),
+    // Another organization's webhook is a 404, like every other id in a path, not an empty list.
+    s.db.get({ table: webhook, fieldValue: inp("webhook_id"), as: "hook" }),
+    guard.found("hook"),
+    guard.require(expr(ref("hook.organization"), "=", inp("org_id")), { errorType: "notfound", message: "Not found." }),
     s.db.query({
       table: webhookDelivery,
       where: [expr(col("organization"), "=", inp("org_id")), expr(col("webhook"), "=", inp("webhook_id"))],

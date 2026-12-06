@@ -2,12 +2,21 @@
   "name": "helpdesk",
   "title": "A multi-tenant helpdesk on a Xano backend, tested end to end",
   "measured": {
-    "on": "5 Dec 2026 · Apple M5 Max · macOS 26.6.2 · Node 24.22.0 · Xano Engine v0.2.21 · @xano/sdk 1.0.34",
+    "on": "5 Dec 2026 \u00b7 Apple M5 Max \u00b7 macOS 26.6.2 \u00b7 Node 24.22.0 \u00b7 Xano Engine v0.2.21 \u00b7 @xano/sdk 1.0.34",
     "items": [
-      { "value": "38", "label": "endpoints: organizations, roles, tickets, SLAs, webhooks, audit log, the support form" },
-      { "value": "24 + 3", "label": "HTTP tests and Xano workflow tests, all passing" },
-      { "value": "3.9 s", "label": "for npm test: redeploy to the local Xano Engine, then both suites" }
+      {
+        "value": "38",
+        "label": "endpoints: organizations, roles, tickets, SLAs, webhooks, audit log, the support form"
+      },
+      {
+        "value": "64 + 3",
+        "label": "HTTP tests and Xano workflow tests, including a tenant isolation sweep of every route"
+      },
+      {
+        "value": "5.1 s",
+        "label": "for npm test: redeploy to the local Xano Engine, then both suites"
+      }
     ]
   },
-  "tryInXano": false
+  "tryInXano": true
 }
