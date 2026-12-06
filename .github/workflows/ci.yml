@@ -1,0 +1,29 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  # The backend runs on the Xano Engine inside the runner: no Xano account and no secrets.
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Types, routes and the lock.
+      - run: npm run xano:check
+      # The app builds against the same route manifest the tests use.
+      - run: npx vite build
+      # Start the engine, deploy, then Xano's workflow tests and the HTTP tests.
+      - run: npm test
+
+  # The fullstack.school README standard: every command the README shows runs, and its includes match the code.
+  readme:
+    permissions:
+      contents: read
+      issues: write
+    uses: fullstack-school/example-kit/.github/workflows/check.yml@v1
