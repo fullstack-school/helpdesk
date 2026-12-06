@@ -29,12 +29,16 @@ const org = { org_id: input.int({ required: true }) };
 const orgAndTicket = { ...org, ticket_id: input.int({ required: true }) };
 
 // #region loadTicket
-// A ticket by id, only if it belongs to the organization in the path; anything else is a 404.
+// A ticket by id, only if it belongs to the organization in the path;
+// anything else is a 404.
 function loadTicket() {
   return statements(
     s.db.get({ table: ticket, fieldValue: inp("ticket_id"), as: "ticket" }),
     guard.found("ticket"),
-    guard.require(expr(ref("ticket.organization"), "=", inp("org_id")), { errorType: "notfound", message: "Not found." }),
+    guard.require(expr(ref("ticket.organization"), "=", inp("org_id")), {
+      errorType: "notfound",
+      message: "Not found.",
+    }),
   );
 }
 // #endregion
