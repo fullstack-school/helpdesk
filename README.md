@@ -24,7 +24,7 @@ $ npm test
 Measured on 5 December 2026 on an Apple M5 Max (Node 24.22.0, Xano Engine v0.2.21):
 
 - 38 endpoints, two scheduled tasks and 64 HTTP tests, plus 3 Xano workflow tests, all from TypeScript with `@xano/sdk`.
-- `npm test` redeploys to the local engine and runs both suites in 5.1 seconds, so a coding agent can check every change it makes.
+- `npm test` redeploys to the local engine and runs both suites in 3.9 seconds, so a coding agent can check every change it makes.
 - The rules that matter in a multi-tenant app each have a test: another organization's ticket is a 404, a viewer can't write, an admin can't promote themselves, and two tickets opened at once never share a number.
 
 ## Run it
@@ -46,9 +46,10 @@ Every endpoint inside an organization starts the same way: the caller must be a 
 
 <!-- include: xano/lib.ts#member -->
 ```ts
-// The caller's membership of an organization, if their role is one
-// of `roles`. Not a member at all is a 404, the same as an
-// organization that doesn't exist; a member without the role is a 403.
+// The caller's membership of an organization, if their role is
+// one of `roles`. Not a member at all is a 404, the same as an
+// organization that doesn't exist; a member without the role is
+// a 403.
 export const requireMember = defineFunction({
   name: "org/require_member",
   input: {
@@ -84,16 +85,19 @@ And this is the test that proves it, from a second organization's account:
 
 <!-- include: test/tickets.test.ts#crossTenant -->
 ```ts
-test("another org's ticket is a 404, through either URL", async () => {
+test("another org's ticket is a 404, either URL", async () => {
   const as = { token: rival.token };
   const route = "GET orgs/{org_id}/tickets/{ticket_id}" as const;
+  const ticket_id = first.id;
   const get = (org_id: number) =>
-    call(route, { ...as, params: { org_id, ticket_id: first.id } });
+    call(route, { ...as, params: { org_id, ticket_id } });
   assert.equal((await get(org)).status, 404); // their URL
   assert.equal((await get(rivalOrg)).status, 404); // your URL
   // A list has no id in its path, so the sweep can't see it.
   const list = "GET orgs/{org_id}/tickets" as const;
-  const mine = await ok(call(list, { ...as, params: { org_id: rivalOrg } }));
+  const mine = await ok(
+    call(list, { ...as, params: { org_id: rivalOrg } }),
+  );
   assert.equal(mine.items.length, 0);
 });
 ```
@@ -130,7 +134,7 @@ The SLA monitor in [`xano/tasks.ts`](xano/tasks.ts) flags each late ticket once,
 
 - Tenant isolation, on every route under `orgs/{org_id}` (the list comes from the route manifest, so a new route is swept the day it is added): a signed-in stranger gets 404, and another organization's ids get 404 through your own organization's URL too. With a planted bug, the sweep fails where the code is wrong: 2 tests for a missing membership check, 4 for a ticket loaded without checking its organization.
 - Organizations and roles: the creator is the owner; a stranger gets 404; an invitation works only for its address; an agent can't invite; an admin can't make an admin or touch the owner; the last owner can't step down.
-- Tickets: numbers are per organization and never repeat, even when created at the same time; a viewer can read but not write; another organization's ticket is a 404 through either URL; the first public reply stops the first-response clock, and an internal note doesn't.
+- Tickets: numbers are per organization and never repeat, even when created at the same time; a viewer can read but not write; another organization's ticket is a 404 through either URL, and so is another organization's user as an assignee; the first public reply stops the first-response clock, and an internal note doesn't.
 - Webhooks: the secret is shown once; only admins manage webhooks; the signature matches the body; an internal note sends nothing.
 - Inside Xano: the SLA monitor flags only late tickets, and a failing webhook is retried with backoff, then marked dead after 5 attempts.
 

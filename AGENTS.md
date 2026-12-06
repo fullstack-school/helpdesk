@@ -360,12 +360,12 @@ test failed, 8 = the named backend is gone, stopped, or unreachable).
 <!-- #region isolation -->
 - Every endpoint under `orgs/{org_id}` starts with
   `member(inp("org_id"), roles)`. Not a member is a 404.
-- Every id in a path or body is loaded, then checked against `org_id`
-  before use. A mismatch is a 404, never a 403.
+- Every id in a path or body is loaded, then checked against
+  `org_id` before use. A mismatch is a 404, never a 403.
 - Every query of an organization's rows filters on `organization`.
   A list is never filtered on the client.
-- `npm test` must pass, including `test/sweep.test.ts`. A new write
-  route needs a body in its `BODIES` map.
-- Never edit, skip or loosen a test in `test/` to make a change pass.
-  Say which test fails and why.
+- `npm test` must pass, including `test/sweep.test.ts`. A new
+  write route needs a body in its `BODIES` map.
+- Never edit, skip or loosen a test in `test/` to make a change
+  pass. Say which test fails and why.
 <!-- #endregion -->

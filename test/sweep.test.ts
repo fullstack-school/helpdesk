@@ -65,9 +65,9 @@ describe("tenant isolation sweep", () => {
     });
   }
 
-  // 2. Your URL: the stranger's own organization, with the victim's ids.
+  // 2. Your URL: the stranger's own organization, the victim's ids.
   for (const route of OBJECT_ROUTES) {
-    const name = `another org's id is a 404 from ${route}, via your URL`;
+    const name = `another org's id is a 404 via your URL: ${route}`;
     test(name, async () => {
       const res = await asStranger(route, strangerOrg);
       assert.equal(res.status, 404, JSON.stringify(res.json));

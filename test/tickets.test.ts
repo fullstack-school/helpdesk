@@ -54,16 +54,19 @@ describe("tickets", () => {
   });
 
   // #region crossTenant
-  test("another org's ticket is a 404, through either URL", async () => {
+  test("another org's ticket is a 404, either URL", async () => {
     const as = { token: rival.token };
     const route = "GET orgs/{org_id}/tickets/{ticket_id}" as const;
+    const ticket_id = first.id;
     const get = (org_id: number) =>
-      call(route, { ...as, params: { org_id, ticket_id: first.id } });
+      call(route, { ...as, params: { org_id, ticket_id } });
     assert.equal((await get(org)).status, 404); // their URL
     assert.equal((await get(rivalOrg)).status, 404); // your URL
     // A list has no id in its path, so the sweep can't see it.
     const list = "GET orgs/{org_id}/tickets" as const;
-    const mine = await ok(call(list, { ...as, params: { org_id: rivalOrg } }));
+    const mine = await ok(
+      call(list, { ...as, params: { org_id: rivalOrg } }),
+    );
     assert.equal(mine.items.length, 0);
   });
   // #endregion
@@ -87,21 +90,31 @@ describe("tickets", () => {
     assert.ok(t.resolved_at > 0);
   });
 
-  test("a ticket can only be assigned to an agent of the same organization", async () => {
+  // #region bodyId
+  test("the assignee must be an agent of this org", async () => {
+    const ticket = "orgs/{org_id}/tickets/{ticket_id}" as const;
     const params = { org_id: org, ticket_id: first.id };
-    assert.equal((await call("PATCH orgs/{org_id}/tickets/{ticket_id}", { token: owner.token, params, body: { assignee: viewer.id } })).status, 403);
-    assert.equal((await call("PATCH orgs/{org_id}/tickets/{ticket_id}", { token: owner.token, params, body: { assignee: rival.id } })).status, 404);
-    const t = await ok(call("PATCH orgs/{org_id}/tickets/{ticket_id}", { token: owner.token, params, body: { assignee: agent.id } }));
-    assert.equal(t.assignee, agent.id);
-    const mine = await ok(call("GET orgs/{org_id}/tickets", { token: agent.token, params: { org_id: org }, query: { view: "mine" } }));
-    assert.deepEqual(mine.items.map((x: { id: number }) => x.id), [first.id]);
+    const as = { token: owner.token, params };
+    const assign = (assignee: number) =>
+      call(`PATCH ${ticket}`, { ...as, body: { assignee } });
+    // A member who isn't an agent: 403, the role is the problem.
+    assert.equal((await assign(viewer.id)).status, 403);
+    // Another organization's user, sent in the body: 404.
+    assert.equal((await assign(rival.id)).status, 404);
+    // And the refused write changed nothing.
+    const now = await ok(call(`GET ${ticket}`, as));
+    assert.notEqual(now.assignee, rival.id);
+    assert.equal((await ok(assign(agent.id))).assignee, agent.id);
   });
+  // #endregion
 
-  test("the list filters by status and searches the subject", async () => {
+  test("the list filters by status and assignee, and searches the subject", async () => {
     const res = await ok(call("GET orgs/{org_id}/tickets", { token: agent.token, params: { org_id: org }, query: { status: "open", q: "order 3" } }));
     assert.equal(res.items.length, 1);
     assert.equal(res.items[0].subject, "Order 3");
     assert.equal(res.items[0].customer_email, "c3@example.test");
+    const mine = await ok(call("GET orgs/{org_id}/tickets", { token: agent.token, params: { org_id: org }, query: { view: "mine" } }));
+    assert.deepEqual(mine.items.map((x: { id: number }) => x.id), [first.id]);
   });
 
   test("the dashboard counts tickets by status", async () => {

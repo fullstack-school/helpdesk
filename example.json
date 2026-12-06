@@ -13,7 +13,7 @@
         "label": "HTTP tests and Xano workflow tests, including a tenant isolation sweep of every route"
       },
       {
-        "value": "5.1 s",
+        "value": "3.9 s",
         "label": "for npm test: redeploy to the local Xano Engine, then both suites"
       }
     ]
