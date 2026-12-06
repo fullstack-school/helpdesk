@@ -33,12 +33,17 @@ const orgAndTicket = { ...org, ticket_id: input.int({ required: true }) };
 // anything else is a 404.
 function loadTicket() {
   return statements(
-    s.db.get({ table: ticket, fieldValue: inp("ticket_id"), as: "ticket" }),
-    guard.found("ticket"),
-    guard.require(expr(ref("ticket.organization"), "=", inp("org_id")), {
-      errorType: "notfound",
-      message: "Not found.",
+    s.db.get({
+      table: ticket,
+      fieldValue: inp("ticket_id"),
+      as: "ticket",
     }),
+    guard.found("ticket"),
+    // Found is not enough: it must be this organization's ticket.
+    guard.require(
+      expr(ref("ticket.organization"), "=", inp("org_id")),
+      { errorType: "notfound", message: "Not found." },
+    ),
   );
 }
 // #endregion

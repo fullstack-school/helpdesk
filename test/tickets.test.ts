@@ -54,16 +54,17 @@ describe("tickets", () => {
   });
 
   // #region crossTenant
-  const crossTenant = "another organization's ticket is a 404, even through your own URL";
-  test(crossTenant, async () => {
+  test("another org's ticket is a 404, through either URL", async () => {
     const as = { token: rival.token };
     const route = "GET orgs/{org_id}/tickets/{ticket_id}" as const;
-    const theirs = await call(route, { ...as, params: { org_id: org, ticket_id: first.id } });
+    const ticket_id = first.id;
+    const theirs = await call(route, { ...as, params: { org_id: org, ticket_id } });
     assert.equal(theirs.status, 404);
-    const mine = await call(route, { ...as, params: { org_id: rivalOrg, ticket_id: first.id } });
+    const mine = await call(route, { ...as, params: { org_id: rivalOrg, ticket_id } });
     assert.equal(mine.status, 404);
-    // A list has no id in its path, so the sweep can't see it: check it directly.
-    const list = await ok(call("GET orgs/{org_id}/tickets", { ...as, params: { org_id: rivalOrg } }));
+    // A list has no id in its path, so the sweep can't see it.
+    const params = { org_id: rivalOrg };
+    const list = await ok(call("GET orgs/{org_id}/tickets", { ...as, params }));
     assert.equal(list.items.length, 0);
   });
   // #endregion

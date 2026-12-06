@@ -25,9 +25,9 @@ export const ADMINS = ["admin", "owner"];
 export const OWNERS = ["owner"];
 
 // #region member
-// The caller's membership of an organization, if their role is one of
-// `roles`. Not a member at all is a 404, the same as an organization that
-// doesn't exist; a member without the role is a 403.
+// The caller's membership of an organization, if their role is one
+// of `roles`. Not a member at all is a 404, the same as an
+// organization that doesn't exist; a member without the role is a 403.
 export const requireMember = defineFunction({
   name: "org/require_member",
   input: {

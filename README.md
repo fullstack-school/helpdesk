@@ -46,8 +46,9 @@ Every endpoint inside an organization starts the same way: the caller must be a 
 
 <!-- include: xano/lib.ts#member -->
 ```ts
-// The caller's membership of an organization, if their role is one of `roles`. Not a member at all is a 404,
-// the same as an organization that doesn't exist; a member without the role is a 403.
+// The caller's membership of an organization, if their role is one
+// of `roles`. Not a member at all is a 404, the same as an
+// organization that doesn't exist; a member without the role is a 403.
 export const requireMember = defineFunction({
   name: "org/require_member",
   input: {
@@ -58,13 +59,22 @@ export const requireMember = defineFunction({
   stack: [
     s.db.query({
       table: membership,
-      where: [expr(col("organization"), "=", inp("organization")), expr(col("user"), "=", inp("user"))],
+      where: [
+        expr(col("organization"), "=", inp("organization")),
+        expr(col("user"), "=", inp("user")),
+      ],
       returnType: "single",
       as: "member",
     }),
     guard.found("member"),
-    s.array.has({ expr: inp("roles"), if: expr(ref("$this"), "=", ref("member.role")), as: "allowed" }),
-    guard.require(expr(ref("allowed"), "=", c.bool(true)), { message: "Your role can't do that." }),
+    s.array.has({
+      expr: inp("roles"),
+      if: expr(ref("$this"), "=", ref("member.role")),
+      as: "allowed",
+    }),
+    guard.require(expr(ref("allowed"), "=", c.bool(true)), {
+      message: "Your role can't do that.",
+    }),
   ],
   response: ref("member"),
 });
@@ -74,13 +84,17 @@ And this is the test that proves it, from a second organization's account:
 
 <!-- include: test/tickets.test.ts#crossTenant -->
 ```ts
-test("another organization's ticket is a 404, even through your own organization's URL", async () => {
-  const theirs = { org_id: org, ticket_id: first.id };
-  assert.equal((await call("GET orgs/{org_id}/tickets/{ticket_id}", { token: rival.token, params: theirs })).status, 404);
-  const mine = { org_id: rivalOrg, ticket_id: first.id };
-  assert.equal((await call("GET orgs/{org_id}/tickets/{ticket_id}", { token: rival.token, params: mine })).status, 404);
-  assert.equal((await call("PATCH orgs/{org_id}/tickets/{ticket_id}", { token: rival.token, params: mine, body: { status: "closed" } })).status, 404);
-  const list = await ok(call("GET orgs/{org_id}/tickets", { token: rival.token, params: { org_id: rivalOrg } }));
+test("another org's ticket is a 404, through either URL", async () => {
+  const as = { token: rival.token };
+  const route = "GET orgs/{org_id}/tickets/{ticket_id}" as const;
+  const ticket_id = first.id;
+  const theirs = await call(route, { ...as, params: { org_id: org, ticket_id } });
+  assert.equal(theirs.status, 404);
+  const mine = await call(route, { ...as, params: { org_id: rivalOrg, ticket_id } });
+  assert.equal(mine.status, 404);
+  // A list has no id in its path, so the sweep can't see it.
+  const params = { org_id: rivalOrg };
+  const list = await ok(call("GET orgs/{org_id}/tickets", { ...as, params }));
   assert.equal(list.items.length, 0);
 });
 ```
