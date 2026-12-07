@@ -1,6 +1,6 @@
 # helpdesk
 
-[![ci](https://github.com/fullstack-school/helpdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/fullstack-school/helpdesk/actions/workflows/ci.yml) [![Node 24](https://img.shields.io/badge/node-24-2f6f4f)](https://nodejs.org) [![fullstack.school](https://img.shields.io/badge/from-fullstack.school-2f6f4f)](https://fullstack.school/) [![Try in Xano Studio](https://app.dev.xano.com/assets/badges/try-in-xano-studio-dark.svg)](https://app.dev.xano.com/try?repo=fullstack-school/helpdesk&ref=embed)
+[![ci](https://github.com/fullstack-school/helpdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/fullstack-school/helpdesk/actions/workflows/ci.yml) [![Node 24](https://img.shields.io/badge/node-24-2f6f4f)](https://nodejs.org) [![fullstack.school](https://img.shields.io/badge/from-fullstack.school-2f6f4f)](https://fullstack.school/) [![Try in Xano Studio](https://app.xano.com/assets/badges/try-in-xano-studio-dark.svg)](https://app.xano.com/try?repo=fullstack-school/helpdesk&ref=embed)
 
 A support desk for teams, with organizations, four roles, service levels, signed webhooks and an audit log, on a Xano backend that runs and tests with no Xano account.
 
